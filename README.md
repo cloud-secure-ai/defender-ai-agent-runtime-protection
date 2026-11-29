@@ -5,7 +5,7 @@ Companion scripts and queries for the cloud-secure.ai blog series **Microsoft De
 | Folder | Blog post | What is in it |
 |---|---|---|
 | [part-5-mcp-autoblock](part-5-mcp-autoblock) | [Part 5](https://cloud-secure.ai/2026/10/26/defender-ai-agent-runtime-protection-part-5/) | Azure Automation runbook that blocks unapproved remote MCP servers with Defender for Endpoint indicators, plus permission, schedule and test scripts |
-| [part-6-agent-canary](part-6-agent-canary) | Part 6 | Canary file generator and the detection query that catches an agent reading it |
+| [Agent365-governance-in-Microsoft-365](https://github.com/cloud-secure-ai/Agent365-governance-in-Microsoft-365) | [Part 6](https://cloud-secure.ai/2026/10/27/part-6-microsoft-defender-ai-agent-runtime-protection-moving-ai-agent-governance-from-defender-into-agent-365/) | Agent 365 governance review and report-only Conditional Access for agent identities (separate repo) |
 | [part-7-agent-conditional-access](part-7-agent-conditional-access) | Part 7 | Custom detections for unapproved local agents, used to drive a Conditional Access block |
 
 ## Before you run anything
