@@ -1,0 +1,4 @@
+DeviceProcessEvents
+| where FileName =~ "node.exe"
+| where ProcessCommandLine has "gemini-cli" or ProcessCommandLine has "@openai" or ProcessCommandLine has "qwen-code"
+| project Timestamp, DeviceId, DeviceName, AccountName, AccountSid, InitiatingProcessAccountUpn, InitiatingProcessAccountObjectId, ProcessCommandLine, InitiatingProcessFileName, ReportId

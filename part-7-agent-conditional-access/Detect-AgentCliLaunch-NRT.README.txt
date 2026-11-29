@@ -1,0 +1,9 @@
+Detect-AgentCliLaunch-NRT.kql - cloud-secure.ai, Defender AI agent runtime protection, Part 7
+Custom detection: "Part 7 - Unapproved AI agent CLI launched (NRT)", Continuous (NRT), High severity.
+NRT rules cannot contain comments, so notes live here:
+- npm-installed agent CLIs run as node.exe, so match the package name in the command line, not FileName.
+- AgentsInfo records CLI agents once on first discovery; process events arrive within minutes.
+- The first draft used let/dynamic()/has_any and a column rename; Continuous (NRT) stayed greyed out until those were removed.
+- Claude Code and GitHub Copilot are approved, so they are not listed.
+- "Mark user as compromised" stays greyed out until the query returns AccountObjectId, InitiatingProcessAccountObjectId or RecipientObjectId. Added InitiatingProcessAccountObjectId and mapped User > AadUserId to it.
+- Lab result: custom detection alerts (High) did not change the device risk level in 33+ minutes, so the trigger moved from device risk/compliance to Entra user risk.

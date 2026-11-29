@@ -1,0 +1,20 @@
+// Detect-UnapprovedLocalAgent.kql
+// cloud-secure.ai - Defender AI agent runtime protection, Part 7
+// Raises an alert when Defender discovers a local AI agent that is not on the approved list.
+// AgentsInfo has no DeviceId column - the device and user live in RawAgentInfo.localAgentMetadata.
+// Block-all-by-default: anything not in ApprovedAgents alerts.
+// Matches on name fragments: "Claude Code" also covers the VS Code Claude extension, "GitHub Copilot" covers CLI and VS Code.
+let ApprovedAgents = dynamic(["Claude Code", "Claude Desktop", "GitHub Copilot"]);
+AgentsInfo
+| where Timestamp > ago(4h)
+| where Platform == "LocalAgents"
+| where not(Name has_any (ApprovedAgents))
+| extend Meta = RawAgentInfo.localAgentMetadata
+| extend DeviceId    = tostring(Meta.machineId),
+         DeviceName  = tostring(Meta.deviceName),
+         AccountUpn  = tostring(Meta.upn),
+         AccountSid  = tostring(Meta.accountSid),
+         Vendor      = tostring(Meta.vendor)
+| summarize arg_max(Timestamp, *) by DeviceId, Name
+| project Timestamp, DeviceId, DeviceName, AccountUpn, AccountSid,
+          AgentName = Name, Vendor, Version, ReportId = tostring(AgentId)
