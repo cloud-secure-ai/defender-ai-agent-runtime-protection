@@ -1,6 +1,6 @@
 # Part 10: the identities nobody watches
 
-Companion files for [Microsoft Defender AI agent runtime protection, part 10](https://cloud-secure.ai/) on cloud-secure.ai: protecting service principals with Microsoft Entra Workload ID Premium.
+Companion files for [Microsoft Defender AI agent runtime protection, part 10](https://cloud-secure.ai/2026/12/08/defender-ai-agent-runtime-protection-part-10/) on cloud-secure.ai: protecting service principals with Microsoft Entra Workload ID Premium.
 
 ## Scripts
 
